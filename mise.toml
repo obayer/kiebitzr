@@ -2,7 +2,7 @@
 # runs. A tool that serves a single task is declared on that task instead (`tools = { … }`),
 # so it is fetched when that task runs and never on a CI runner that only runs `check`.
 [tools]
-go = "1.27.4"
+go = "1.27.5"
 golangci-lint = "2.15.0"
 # Must stay the version golangci-lint 2.15.0 links (`go version -m $(which golangci-lint)`),
 # otherwise an editor formatting on save and `mise run fmt` disagree about the same file. The
