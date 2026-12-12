@@ -8,7 +8,7 @@
 accepted:
   - id: GO-2026-6905
     module: github.com/blakesmith/ar
-    review: 2026-12-15
+    review: 2027-03-15
     reason: >
       Reader.Read panics on an archive member with a negative size, and there is no fixed
       version: the library is unmaintained and Syft would have to replace it. Reached only
@@ -17,3 +17,17 @@ accepted:
       package processor and per task. A crafted .deb therefore costs one unparsed file in one
       image, not the process: the run continues, the image is reported as failed and the
       previous result keeps being served. Revisit when Syft changes deb handling.
+  - id: GO-2026-7043
+    module: github.com/blakesmith/ar
+    review: 2027-03-15
+    reason: >
+      The same defect as GO-2026-6905 — a negative member size in the archive header — filed a
+      second time with no fixed version either. This entry exists separately because the
+      advisory carries no affected symbols, so govulncheck widens it to the whole module and
+      reports traces that reach any code in it: the package's own `init`, pulled in by the Syft
+      import in internal/catalog/catalog.go, and `Reader.Read` resolved through the
+      `io.ReadCloser` in `io.Copy(io.Discard, resp.Body)` in internal/dispatch/worker.go, where
+      the reader is an HTTP response body and never an `*ar.Reader`. The one trace that reaches
+      an archive is `Next` and `NewReader` from Syft's deb cataloger, which is the path
+      GO-2026-6905 describes and carries the same cost — one unparsed file in one image, inside
+      a recover(). Revisit together with GO-2026-6905.
