@@ -194,7 +194,7 @@ run = [
 [tasks.verify]
 description = "Verify that a published image really was built and signed by this repository's release workflow, by checking the keyless certificate identity and its OIDC issuer. Read-only, needs network to the registry and the transparency log. Usage: mise run verify -- v2026.1109.0, or a digest"
 usage = 'arg "<reference>"'
-tools = { cosign = "3.1.4" }
+tools = { cosign = "3.1.6" }
 run = """cosign verify ghcr.io/obayer/kiebitzr:$usage_reference \
   --certificate-identity-regexp '^https://github.com/obayer/kiebitzr/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com"""
